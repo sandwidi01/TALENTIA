@@ -1,0 +1,175 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@700,600&f[]=satoshi@400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gold glow */
+.gold-glow {
+  box-shadow: 0 0 60px rgba(201, 151, 43, 0.15);
+}
+
+/* Text gradient gold */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9972B, #F5D07A, #C9972B);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Pulse gold */
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 151, 43, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(201, 151, 43, 0); }
+}
+
+/* Shimmer bar loader */
+@keyframes shimmer-bar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* 3D card tilt */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-3d:hover { transform: perspective(1000px) rotateX(-4deg) rotateY(4deg) scale(1.02); }
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(#13234D, #13234D) padding-box,
+              linear-gradient(135deg, #C9972B, #1A4B8C) border-box;
+  border: 1px solid transparent;
+}
+
+/* Gold shimmer button */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #C9972B 0%, #E8B84B 50%, #C9972B 100%);
+  background-size: 200% auto;
+  transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-gold-shimmer:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,151,43,0.4);
+}
+
+/* Aurora orbs (Optimized Fix 2C) */
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  will-change: transform;         /* GPU layer séparé */
+  animation: aurora-drift 12s ease-in-out infinite alternate;
+  transform: translateZ(0);       /* Force GPU compositing */
+}
+
+/* Respect préférence système "reduced motion" (Fix 2D) */
+@media (prefers-reduced-motion: reduce) {
+    .aurora-orb,
+    .badge-float,
+    .card-3d,
+    [class*="animate-"] {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Sur mobile : désactive les effets GPU lourds (Fix 2D) */
+@media (max-width: 768px) {
+    .aurora-orb {
+        display: none !important;  /* Supprime complètement sur mobile */
+    }
+    .card-3d:hover {
+        transform: none !important;
+    }
+    .glass-card {
+        backdrop-filter: none !important;           /* blur coûteux sur mobile */
+        -webkit-backdrop-filter: none !important;
+        background: rgba(255,255,255,0.06) !important;
+    }
+}
+@keyframes aurora-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -20px) scale(1.1); }
+}
+
+/* Floating badge */
+.badge-float {
+  animation: badge-float 3s ease-in-out infinite;
+}
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(1deg); }
+}
+
+/* Marquee */
+@keyframes marquee-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.marquee-left  { animation: marquee-left  30s linear infinite; }
+.marquee-right { animation: marquee-right 30s linear infinite; }
+
+/* Noise texture */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+}
+
+/* Underline gold animated */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #C9972B, #F5D07A);
+  transition: width 0.4s ease;
+}
+.gold-underline:hover::after,
+.gold-underline.active::after { width: 100%; }
+
+/* Section gold title underline (static) */
+.section-title-underline {
+  display: inline-block;
+  position: relative;
+}
+.section-title-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 0;
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, #C9972B, #F5D07A);
+  border-radius: 2px;
+}
