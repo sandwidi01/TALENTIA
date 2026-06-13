@@ -1,91 +1,47 @@
-# 🌟 Talentia
+# Talentia
 
-Bienvenue sur le dépôt officiel de **Talentia**, une application web robuste et moderne développée en **Laravel**. 
+Plateforme web **gratuite** pour créer, personnaliser et exporter des documents
+professionnels (CV, lettres de motivation, bannières) à partir de modèles, sans
+compétence technique.
 
-Talentia a pour objectif de fournir une base solide en combinant la puissance d'un framework back-end éprouvé avec une interface utilisateur dynamique et réactive.
+## 🏗️ Architecture (monorepo)
 
----
+```
+Talentia/
+├── backend/     → API REST Laravel 11 (PHP 8.4, Sanctum SPA, PostgreSQL)
+├── frontend/    → Application Next.js 14 (App Router, TypeScript, Tailwind)
+├── docker/      → Dockerfiles & configs (nginx, php-fpm)
+├── docker-compose.yml → orchestration locale (postgres + backend + frontend + nginx)
+└── _legacy/     → ancien monolithe Laravel+Blade (référence, ignoré par git)
+```
 
-## 🛠️ Technologies Utilisées
+## 🧰 Stack
 
-*   **Backend** : PHP 8, Laravel 11
-*   **Frontend** : Blade, Tailwind CSS, JavaScript (Vanilla/ES6)
-*   **Base de données** : MySQL
-*   **Outils de Build** : Vite.js, Node.js / NPM
-*   **Automatisation** : Python (Scripts personnalisés)
+| Couche | Techno | Local | Production (gratuit) |
+|---|---|---|---|
+| Frontend | Next.js 14 + TypeScript + Tailwind | Docker | Vercel (domaine .com) |
+| Backend | Laravel 11 (API REST) | Docker (php-fpm + nginx) | Render / Railway |
+| Base de données | PostgreSQL | Docker | Supabase |
+| Stockage fichiers | Disque local | Docker volume | Supabase Storage |
+| Auth | Laravel Sanctum (SPA, cookies httpOnly) | | |
 
----
+## 👥 Rôles
 
-## 🏗️ Architecture du Projet
+- **client** : crée et gère ses propres documents à partir des modèles.
+- **admin** : gère les modèles, les catégories, les utilisateurs, les messages de contact.
 
-L'application suit scrupuleusement le design pattern **MVC (Modèle-Vue-Contrôleur)** inhérent à Laravel :
+## 🚀 Démarrage local
 
-*   **`app/`** : Logique métier de l'application (Modèles Eloquent, Contrôleurs, Middlewares).
-*   **`routes/`** : Définition des endpoints (`web.php` pour les vues, etc.).
-*   **`resources/views/`** : Interface utilisateur gérée par le moteur de template **Blade**.
-*   **`database/`** : Migrations, seeders et factories pour la structuration et le peuplement de la base de données.
-*   **`config/`** : Configuration centralisée de l'application.
-*   **`public/`** : Point d'entrée de l'application (`index.php`) et assets accessibles (CSS, JS, images).
-*   **`tailwind.config.js` / `vite.config.js`** : Fichiers de configuration pour le design system et l'optimisation des assets front-end.
+> Prérequis : Docker Desktop démarré.
 
----
+```bash
+docker compose up --build
+# Frontend : http://localhost:3000
+# API      : http://localhost:8001
+```
 
-## 🐍 Automatisation avec Python
+Comptes de démonstration (mot de passe `password`) :
+- Admin : `admin@talentia.test`
+- Client : `client@talentia.test`
 
-Bien que le cœur du projet soit en PHP, vous trouverez des scripts Python à la racine (`replace.py`, `revert.py`). 
-
-Ces outils de développement ont été créés pour des besoins de **refactoring massif de l'UI** :
-*   Ils parcourent et modifient nos vues front-end en utilisant des expressions régulières avancées.
-*   Ils permettent de remplacer intelligemment des couleurs hardcodées par des variables CSS dynamiques, facilitant ainsi la gestion des thèmes (mode clair/sombre).
-*   *Note : Ces scripts sont uniquement destinés au développement et ne tournent pas en production.*
-
----
-
-## 📦 Installation en Local
-
-Suivez ces étapes pour configurer le projet sur votre machine en local :
-
-1. **Cloner le dépôt** :
-   ```bash
-   git clone https://github.com/sandwidi01/TALENTIA.git
-   cd TALENTIA
-   ```
-
-2. **Installer les dépendances PHP** :
-   ```bash
-   composer install
-   ```
-
-3. **Installer les dépendances Node.js** :
-   ```bash
-   npm install
-   ```
-
-4. **Configuration de l'environnement** :
-   Copiez le fichier d'exemple et générez la clé de l'application :
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
-   *N'oubliez pas de configurer vos identifiants de base de données dans le fichier `.env`.*
-
-5. **Lancer les migrations de la base de données** :
-   ```bash
-   php artisan migrate
-   ```
-
-6. **Compiler les assets front-end et lancer le serveur de développement** :
-   Ouvrez deux terminaux séparés :
-   ```bash
-   # Terminal 1 - Serveur local Laravel
-   php artisan serve
-
-   # Terminal 2 - Compilation Vite.js
-   npm run dev
-   ```
-
----
-
-## 🎯 Conclusion
-
-Talentia n'est pas qu'une simple application, c'est une architecture conçue pour l'évolution, embrassant une culture de l'industrialisation logicielle avec une excellente Expérience Développeur (DX).
+Voir `ROADMAP.md` pour le plan produit détaillé.

@@ -1,0 +1,58 @@
+services:
+  # Base de données PostgreSQL (équivalent local de Supabase)
+  db:
+    image: postgres:16-alpine
+    container_name: talentia_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: talentia
+      POSTGRES_USER: talentia
+      POSTGRES_PASSWORD: secret
+    ports:
+      # Port hôte 5433 pour éviter le conflit avec un PostgreSQL déjà installé
+      - "5433:5432"
+    volumes:
+      - talentia_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talentia -d talentia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # API Laravel (php-fpm + nginx + supervisor dans un seul conteneur)
+  backend:
+    build:
+      context: ./backend
+    container_name: talentia_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      # Surcharges spécifiques au réseau Docker (priment sur .env)
+      APP_URL: http://localhost:8001
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: talentia
+      DB_USERNAME: talentia
+      DB_PASSWORD: secret
+    ports:
+      - "8001:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Frontend Next.js (build standalone)
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8001
+    container_name: talentia_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  talentia_db_data:
